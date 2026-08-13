@@ -10,4 +10,5 @@ dependencies:
     webdataset
     ipdb
     matplotlib
-   
+    pytest
+    numpy

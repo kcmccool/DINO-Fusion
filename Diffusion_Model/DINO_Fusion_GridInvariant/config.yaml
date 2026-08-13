@@ -1,0 +1,61 @@
+# config.yaml - DINO-Fusion Grid-Invariant Training Configuration
+
+# Infrastructure & Paths
+data_file: "/cluster/home/cuc/as121/DINO_Fusion_Grid_Invariant/DINO-Fusion/dino_1_4_degree_coarse_240125/"
+base_output_dir: "/cluster/home/cuc/as121/DINO_Fusion_Grid_Invariant/grid_inv_final"
+mesh_mask_path: "/cluster/home/cuc/as121/DINO_Fusion_Grid_Invariant/DINO-Fusion/Results/analysis-scripts/data/DINO_1deg_mesh_mask.nc"
+output_dir: "grid_inv_final"
+logger: "null"
+seed: 42
+
+# Precision & Acceleration
+mixed_precision: "fp16" # Options: "no", "fp16", "bf16"
+gradient_accumulation_steps: 4
+generation_frequency: 10
+pretrained_model_path: null
+
+# Training Loop Parameters
+train_batch_size: 6
+eval_batch_size: 6
+num_epochs: 840
+#train_steps_by_epoch: 50
+learning_rate: 1.0e-4
+lr_warmup_steps: 100
+lr_schedule: "cosine_schedule"
+
+# Diffusion Timesteps
+num_train_timesteps: 1000
+num_inference_steps: 1000
+
+# Tokenization & Subsampling
+subsample_tokens: null # Set to null for full-domain training
+
+# Physical Variable ID Mapping
+var_id_map:
+  soce: 0
+  toce: 1
+  ssh: 2
+
+# Loss Hyperparameters
+loss_alpha: 0.99
+loss_type: "mse"
+
+# Perceiver IO Backbone Architecture
+arch:
+  embedding_dim: 128     # Down from 256
+  num_latents: 64        # Down from 128 (fewer bottleneck tokens)
+  latent_dim: 256        # Down from 512
+  num_heads: 4           # Down from 8
+  depth: 4               # Down from 6 (fewer transformer layers)
+  num_variable_types: 3
+
+fields:
+  toce: None  #[0, -1, 2]
+  soce: None  #[0, -1, 2]
+  ssh: None
+
+# Physical Constraints & Correctors
+non_negative_vars:
+  - "soce"
+conserve_heat: false
+seconds_per_step: 86400.0

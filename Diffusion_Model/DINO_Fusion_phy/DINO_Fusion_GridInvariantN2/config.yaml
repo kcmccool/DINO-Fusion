@@ -1,0 +1,63 @@
+# config.yaml - DINO-Fusion Grid-Invariant Training Configuration
+
+# Infrastructure & Paths
+data_file: "C:/2025/MSc CS AI/Thesis/NEMO Spin-Up Benchmark/DINO-Fusion/dino_1_4_degree_coarse_240125"
+base_output_dir: "../../diffModel_experiences"
+mesh_mask_path: "C:/2025/MSc CS AI/Thesis/NEMO Spin-Up Benchmark/DINO-Fusion/Results/analysis-scripts/data/DINO_1deg_mesh_mask.nc"
+output_dir: "wandb_runs"
+logger: "wandb"
+seed: 42
+
+# Precision & Acceleration
+mixed_precision: "no" # Options: "no", "fp16", "bf16"
+gradient_accumulation_steps: 1
+generation_frequency: 10
+pretrained_model_path: null
+
+# Training Loop Parameters
+train_batch_size: 2
+eval_batch_size: 1
+num_epochs: 10
+train_steps_by_epoch: 50
+learning_rate: 1.0e-4
+lr_warmup_steps: 100
+lr_schedule: "cosine_schedule"
+
+# Diffusion Timesteps
+num_train_timesteps: 1000
+num_inference_steps: 1000
+
+# Tokenization & Subsampling
+subsample_tokens: null # Set to null for full-domain training
+
+# Physical Variable ID Mapping
+var_id_map:
+  soce: 0
+  toce: 1
+  ssh: 2
+
+aux_target_channel: 2
+aux_target_name: "n2"
+# Loss Hyperparameters
+loss_alpha: 0.9
+loss_type: "mse"
+
+# Perceiver IO Backbone Architecture
+arch:
+  embedding_dim: 128
+  num_latents: 64
+  latent_dim: 256
+  num_heads: 4
+  depth: 4
+  num_variable_types: 3
+
+fields:
+  toce: None
+  soce: None
+  ssh: None
+
+# Physical Constraints & Correctors
+non_negative_vars:
+  - "soce"
+conserve_heat: false
+seconds_per_step: 86400.0

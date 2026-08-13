@@ -1,0 +1,12 @@
+torch 
+torchvision
+diffusers
+webdataset
+ipdb
+matplotlib
+pytest
+numpy
+xarray
+netcdf4
+pyyaml
+
